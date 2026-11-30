@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jawaban masuk</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:640px;margin:30px auto;padding:0 16px;color:#16245c;background:#fffafd}
+h1{color:#ff5c9d}.card{background:#fff;border:2px solid #cfe0ff;border-radius:16px;padding:14px;margin:12px 0}
+button{border:0;border-radius:999px;padding:8px 16px;background:#4a7bff;color:#fff;cursor:pointer}
+input{padding:8px;border:2px solid #cfe0ff;border-radius:10px}
+</style></head><body>
+<h1>Jawaban masuk</h1>
+<input id="key" type="password" placeholder="Kunci admin"> <button id="go">Lihat</button>
+<div id="list"></div>
+<script>
+const list = document.getElementById('list');
+async function load(){
+  const key = document.getElementById('key').value;
+  const r = await fetch('/api/responses?key=' + encodeURIComponent(key));
+  list.textContent = '';
+  if(!r.ok){ list.textContent = 'Kunci salah.'; return; }
+  const rows = await r.json();
+  if(!rows.length){ list.textContent = 'Belum ada jawaban.'; return; }
+  rows.forEach(x => {
+    const d = document.createElement('div'); d.className = 'card';
+    const t = document.createElement('b'); t.textContent = x.name + ' - ' + x.activity;
+    const p = document.createElement('p'); p.textContent = x.date + ' ' + (x.time||'') + (x.message ? ' | ' + x.message : '');
+    const b = document.createElement('button'); b.textContent = 'Hapus';
+    b.onclick = async () => { await fetch('/api/responses/' + x.id + '?key=' + encodeURIComponent(key), {method:'DELETE'}); load(); };
+    d.append(t, p, b); list.appendChild(d);
+  });
+}
+document.getElementById('go').onclick = load;
+</script></body></html>
