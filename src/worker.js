@@ -13,7 +13,7 @@ export default {
     const path = url.pathname;
 
     if (path === '/api/responses') {
-      // Simpan jawaban (dipakai Bila)
+     
       if (request.method === 'POST') {
         let b;
         try { b = await request.json(); } catch { return json({ error: 'Data tidak valid.' }, 400); }
@@ -28,7 +28,7 @@ export default {
           .run();
         return json({ id: r.meta.last_row_id }, 201);
       }
-      // Lihat semua jawaban (khusus kamu)
+     
       if (request.method === 'GET') {
         if (!authorized(url, env)) return json({ error: 'Kunci salah.' }, 401);
         const { results } = await env.DB.prepare('SELECT * FROM responses ORDER BY id DESC').all();
@@ -37,7 +37,7 @@ export default {
       return json({ error: 'Metode tidak didukung.' }, 405);
     }
 
-    // Hapus satu jawaban (khusus kamu)
+   
     const m = path.match(/^\/api\/responses\/(\d+)$/);
     if (m && request.method === 'DELETE') {
       if (!authorized(url, env)) return json({ error: 'Kunci salah.' }, 401);

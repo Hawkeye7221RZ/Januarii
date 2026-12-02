@@ -1,4 +1,5 @@
+node_modules
+date.db
 .env
 .dev.vars
 .wrangler
-node_modules
