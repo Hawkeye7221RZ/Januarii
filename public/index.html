@@ -103,7 +103,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
       <div><b id="cd-m">00</b><small>menit</small></div>
       <div><b id="cd-s">00</b><small>detik</small></div>
     </div>
-    <p class="open-on">Mendarat 1 Januari 2027</p>
+     <p class="open-on">Mendarat 20 Januari 2027</p>
     <img class="lock-stk" src="foto/snoopy-peluk.png" alt="" onerror="this.remove()">
   </section>
 
@@ -275,7 +275,7 @@ $('yes').onclick = () => { confetti(); show(2); window.scrollTo({ top: 0, behavi
   };
   $('opts').appendChild(b);
 });
-$('date').min = '2027-01-01';
+$('date').min = '2027-01-20';
 
 $('send').onclick = async () => {
   $('err').textContent = '';
@@ -300,7 +300,7 @@ $('send').onclick = async () => {
 };
 
 // ===== Hitung mundur: isi website baru terbuka setelah TARGET =====
-const TARGET = new Date('2027-01-01T00:00:00+07:00').getTime(); // ubah tanggal/jam di sini (+07:00 = WIB)
+const TARGET = new Date('2027-01-20T00:00:00+07:00').getTime(); // ubah tanggal/jam di sini (+07:00 = WIB)
 const START = new Date('2026-12-01T00:00:00+07:00').getTime();  // awal "penerbangan" untuk posisi pesawat
 const pad = n => String(n).padStart(2, '0');
 let timer, started = false;
