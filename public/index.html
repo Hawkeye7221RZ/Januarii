@@ -75,6 +75,10 @@ input,textarea{width:100%;font:inherit;padding:10px 12px;border:3px solid var(--
 .bp-foot{padding:10px 16px;font-size:1.05rem}
 .conf{position:fixed;top:-20px;font-size:1.4rem;z-index:5;pointer-events:none;animation:fall 2.6s ease-in forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.9}}
+.song{max-width:420px;margin:0 auto 24px;background:#fff;border:3px solid var(--navy);box-shadow:5px 5px 0 var(--navy);padding:14px}
+.song h3{font:400 1.5rem 'Bangers';text-align:center;margin-bottom:8px;color:var(--pink);text-shadow:1px 1px 0 var(--navy)}
+.song iframe{display:block;width:100%;border:0;border-radius:12px}
+.song p{text-align:center;font-size:1rem;margin-top:8px}
 /* galeri */
 .gal{position:relative;z-index:1;width:100%;max-width:760px}
 .gal h2{font-size:2.2rem;text-align:center;margin-bottom:4px}
@@ -160,6 +164,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 <section class="gal" id="gal" hidden>
   <h2>Sedikit tentang kita</h2>
   <p>Beberapa foto yang bikin aku senyum.</p>
+  <div class="song" id="song" hidden>
+  <h3>Satu lagu buat kamu 🎧</h3>
+  <div id="song-player"></div>
+  <p>Tekan play dulu yaa, Bilaa.</p>
+</div>
   <div class="wall">
     <figure class="pol"><img loading="lazy" src="foto/booth.jpg" alt="Photobooth berdua"><figcaption>Photobooth kita, 25 September 2026</figcaption></figure>
     <figure class="pol"><img loading="lazy" src="foto/bila2.jpg" alt="Bila manyun"><figcaption>Manyun andalan</figcaption></figure>
@@ -321,6 +330,21 @@ function tick() {
 }
 if (new URLSearchParams(location.search).has('preview') || Date.now() >= TARGET) unlock();
 else { tick(); timer = setInterval(tick, 1000); }
+
+// ===== Lagu: isi ID Spotify (atau YouTube) di bawah ini =====
+const SONG = { spotify: '0Z0K5nZGqw8WuV4WOLxVnR', youtube: '' };
+(function () {
+  let src = '', h = 152;
+  if (SONG.spotify) src = 'https://open.spotify.com/embed/track/' + SONG.spotify;
+  else if (SONG.youtube) { src = 'https://www.youtube.com/embed/' + SONG.youtube; h = 236; }
+  if (!src) return;
+  const f = document.createElement('iframe');
+  f.src = src; f.height = h; f.loading = 'lazy';
+  f.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+  f.title = 'Tunggu Aku di Jakarta - Sheila on 7';
+  $('song-player').appendChild(f);
+  $('song').hidden = false;
+})();
 </script>
 </body>
 </html>
